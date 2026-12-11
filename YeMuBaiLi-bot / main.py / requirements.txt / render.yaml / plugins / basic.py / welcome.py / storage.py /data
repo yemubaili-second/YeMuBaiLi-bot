@@ -1,1 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YeMuBaiLi-bot 2.1｜代码复制页</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--line:#263650;--text:#e8f0ff;--muted:#9eb0ca;--blue:#4da3ff;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 18px 20px;background:linear-gradient(135deg,#102b50,#0d1728);border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+h1{font-size:25px;margin:0 0 6px} .sub{color:var(--muted);font-size:13px}
+.notice{margin:18px 0;padding:12px 14px;background:#13243a;border:1px solid #294767;border-radius:10px;color:#c9ddf7}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;padding-top:20px;padding-bottom:50px}
+nav{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+nav strong{display:block;margin:0 0 8px} nav a{display:block;color:#b8d5f5;text-decoration:none;padding:5px 7px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+nav a:hover{background:#1b304b;color:white}
+.file-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden;scroll-margin-top:12px}
+.file-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.file-name{font-weight:700;overflow-wrap:anywhere} .file-lang{font-size:11px;color:var(--muted);margin-top:2px}
+.copy-btn{background:#1769bd;color:white;border:0;border-radius:8px;padding:9px 13px;font-weight:650;white-space:nowrap;cursor:pointer}
+.copy-btn:disabled{opacity:.45;cursor:not-allowed}
+pre{margin:0;padding:14px;overflow:auto;max-height:650px;background:#09111e;color:#d8e6fa;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+footer{color:var(--muted);font-size:12px;padding:18px 0}
+@media(max-width:720px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:220px}h1{font-size:21px}pre{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>YeMuBaiLi-bot 2.1</h1><div class="sub">项目源文件 · HTML 代码复制页</div></div></header>
+<div class="wrap">
+<div class="notice">每个文件都单独列出。点击对应的「复制代码」即可复制完整文本，再粘贴到 GitHub 中同名文件。请保持文件路径和目录结构不变。</div>
+<div class="layout">
+<nav><strong>文件目录（11 个文件）</strong><a href="#file0">YeMuBaiLi-bot_2.1/.env.example</a>
+<a href="#file1">YeMuBaiLi-bot_2.1/.gitignore</a>
+<a href="#file2">YeMuBaiLi-bot_2.1/main.py</a>
+<a href="#file3">YeMuBaiLi-bot_2.1/README.md</a>
+<a href="#file4">YeMuBaiLi-bot_2.1/render.yaml</a>
+<a href="#file5">YeMuBaiLi-bot_2.1/requirements.txt</a>
+<a href="#file6">YeMuBaiLi-bot_2.1/data/.keep</a>
+<a href="#file7">YeMuBaiLi-bot_2.1/plugins/__init__.py</a>
+<a href="#file8">YeMuBaiLi-bot_2.1/plugins/basic.py</a>
+<a href="#file9">YeMuBaiLi-bot_2.1/plugins/storage.py</a>
+<a href="#file10">YeMuBaiLi-bot_2.1/plugins/welcome.py</a></nav>
+<main>
 
+    <section class="file-card" id="file0">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/.env.example</div>
+          <div class="file-lang">EXAMPLE · 6 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file0-code" >复制代码</button>
+      </div>
+      <pre><code id="file0-code">HOST=0.0.0.0
+PORT=8080
+LOG_LEVEL=INFO
+# Set a long random secret in your hosting provider&#x27;s secret environment settings.
+# Do not commit a real token to GitHub.
+ONEBOT_ACCESS_TOKEN=replace-with-a-long-random-secret
+</code></pre>
+    </section>
+    
+    <section class="file-card" id="file1">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/.gitignore</div>
+          <div class="file-lang">TEXT · 5 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file1-code" >复制代码</button>
+      </div>
+      <pre><code id="file1-code">.env
+__pycache__/
+*.py[cod]
+.venv/
+data/*.db
+</code></pre>
+    </section>
+    
+    <section class="file-card" id="file2">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/main.py</div>
+          <div class="file-lang">PY · 19 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file2-code" >复制代码</button>
+      </div>
+      <pre><code id="file2-code">import os
+import nonebot
+from nonebot.adapters.onebot.v11 import Adapter
+
+# Render and other platforms provide PORT automatically.
+port = int(os.getenv(&quot;PORT&quot;, os.getenv(&quot;HOST_PORT&quot;, &quot;8080&quot;)))
+host = os.getenv(&quot;HOST&quot;, &quot;0.0.0.0&quot;)
+
+nonebot.init(
+    host=host,
+    port=port,
+    log_level=os.getenv(&quot;LOG_LEVEL&quot;, &quot;INFO&quot;),
+)
+driver = nonebot.get_driver()
+driver.register_adapter(Adapter)
+nonebot.load_plugins(&quot;plugins&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    nonebot.run()
+</code></pre>
+    </section>
+    
+    <section class="file-card" id="file3">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/README.md</div>
+          <div class="file-lang">MD · 56 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file3-code" >复制代码</button>
+      </div>
+      <pre><code id="file3-code"># YeMuBaiLi-bot 2.0
+
+基于 NoneBot2 + OneBot V11 的 QQ 群机器人核心项目。
+
+## 功能
+
+- 帮助菜单、ping、时间、抽签、骰子、复读
+- 新成员欢迎
+- SQLite 持久化群配置和简易管理设置
+- 健康检查 HTTP 路由
+- 支持云平台自动注入 `PORT`
+- Render Blueprint 配置（免费实例会休眠，不保证 24 小时在线）
+
+## 一键部署（尽量少操作）
+
+1. 将本项目文件上传到 GitHub 仓库根目录。
+2. 登录 Render，选择 New -&gt; Blueprint。
+3. 连接 GitHub 并选择本仓库。
+4. Render 读取 `render.yaml` 后创建服务。
+5. 等待首次构建完成。
+
+注意：Render 免费实例会在空闲时休眠。此项目有 WebSocket 接入端点，但 QQ 协议端必须连接到服务的 WebSocket 地址。是否因持续 WebSocket 连接而保持活跃，应以实际运行测试及 Render 当前政策为准；不要依赖伪造流量保活。
+
+## OneBot V11 连接
+
+服务启动后，反向 WebSocket 地址：
+
+`wss://你的-render域名/onebot/v11/ws`
+
+如果平台提供 HTTPS，使用 `wss://`。若配置访问令牌，应在服务端和协议端设置相同的强随机令牌，并通过环境变量/密钥管理功能保存，绝不要提交到 GitHub。
+
+## 安卓手机操作
+
+可在 GitHub 仓库页面选择 Add file -&gt; Upload files 上传解压后的文件。
+不要把 `.env`、QQ 密码、登录令牌、二维码内容或任何密钥上传到仓库。
+
+## 重要限制与安全
+
+- OneBot V11 是机器人框架接口协议；它本身不提供 QQ 官方群权限。
+- QQ 接入端属于独立第三方软件，可能违反平台规则、触发账号限制或因协议变化失效。请先阅读其官方项目说明与风险，不要使用主账号。
+- 不提供规避平台检测、风控或账号限制的功能。
+- 免费云平台通常有休眠、资源、流量、磁盘和运行时间限制，不能承诺 24/7。
+- SQLite 文件放在容器本地时，免费平台重新部署/重建可能丢失数据；需确认持久化磁盘是否免费可用，否则重要数据要定期备份。
+
+## 本地运行
+
+```bash
+python -m pip install -r requirements.txt
+python main.py
+```
+
+
+## Render 与在线时长说明
+
+Render 免费 Web Service 会在 15 分钟没有入站 HTTP 请求或现有 WebSocket 消息时休眠。平台文档说明，现有 WebSocket 连接收到的消息也计入入站流量；正常协议心跳可能让服务保持活跃，但平台仍可能重启实例，不能保证全年无休。
+Render 免费实例没有持久化磁盘，SQLite 文件可能在重启/重新部署后丢失。当前版本仅作为核心服务测试包；部署前还需要在可信环境运行 OneBot 协议端，并配置同一访问令牌。
+</code></pre>
+    </section>
+    
+    <section class="file-card" id="file4">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/render.yaml</div>
+          <div class="file-lang">YAML · 16 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file4-code" >复制代码</button>
+      </div>
+      <pre><code id="file4-code">services:
+  - type: web
+    name: yemubaili-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ONEBOT_ACCESS_TOKEN
+        generateValue: true
+</code></pre>
+    </section>
+    
+    <section class="file-card" id="file5">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/requirements.txt</div>
+          <div class="file-lang">TXT · 2 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file5-code" >复制代码</button>
+      </div>
+      <pre><code id="file5-code">nonebot2[fastapi]&gt;=2.4.0,&lt;3.0.0
+nonebot-adapter-onebot&gt;=2.4.0,&lt;3.0.0
+</code></pre>
+    </section>
+    
+    <section class="file-card" id="file6">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/data/.keep</div>
+          <div class="file-lang">TEXT · 0 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file6-code" >复制代码</button>
+      </div>
+      <pre><code id="file6-code"></code></pre>
+    </section>
+    
+    <section class="file-card" id="file7">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/plugins/__init__.py</div>
+          <div class="file-lang">PY · 0 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file7-code" >复制代码</button>
+      </div>
+      <pre><code id="file7-code"></code></pre>
+    </section>
+    
+    <section class="file-card" id="file8">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/plugins/basic.py</div>
+          <div class="file-lang">PY · 58 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file8-code" >复制代码</button>
+      </div>
+      <pre><code id="file8-code">import random
+from datetime import datetime
+
+from nonebot import on_command
+from nonebot.adapters.onebot.v11 import Message
+from nonebot.params import CommandArg
+
+help_cmd = on_command(&quot;帮助&quot;, aliases={&quot;菜单&quot;, &quot;help&quot;}, priority=5, block=True)
+
+@help_cmd.handle()
+async def _():
+    await help_cmd.finish(
+        &quot;🤖 YeMuBaiLi-bot 功能菜单\n&quot;
+        &quot;━━━━━━━━━━━━━━\n&quot;
+        &quot;帮助：查看菜单\n&quot;
+        &quot;ping：测试运行状态\n&quot;
+        &quot;时间：查看服务器时间\n&quot;
+        &quot;抽签：随机娱乐\n&quot;
+        &quot;骰子：掷六面骰\n&quot;
+        &quot;复读 内容：复读文字\n&quot;
+        &quot;━━━━━━━━━━━━━━\n&quot;
+        &quot;更多功能持续开发中。&quot;
+    )
+
+ping_cmd = on_command(&quot;ping&quot;, aliases={&quot;测试&quot;}, priority=5, block=True)
+
+@ping_cmd.handle()
+async def _():
+    await ping_cmd.finish(&quot;Pong! 🟢 YeMuBaiLi-bot 正常响应。&quot;)
+
+time_cmd = on_command(&quot;时间&quot;, aliases={&quot;现在几点&quot;}, priority=5, block=True)
+
+@time_cmd.handle()
+async def _():
+    await time_cmd.finish(&quot;🕒 服务器时间：&quot; + datetime.now().strftime(&quot;%Y-%m-%d %H:%M:%S&quot;))
+
+draw_cmd = on_command(&quot;抽签&quot;, priority=5, block=True)
+
+@draw_cmd.handle()
+async def _():
+    await draw_cmd.finish(&quot;🎯 抽签结果：&quot; + random.choice(
+        [&quot;同意&quot;, &quot;再考虑一下&quot;, &quot;明天再决定&quot;, &quot;选项 A&quot;, &quot;选项 B&quot;]
+    ))
+
+dice_cmd = on_command(&quot;骰子&quot;, priority=5, block=True)
+
+@dice_cmd.handle()
+async def _():
+    await dice_cmd.finish(f&quot;🎲 你掷出了：{random.randint(1, 6)}&quot;)
+
+echo_cmd = on_command(&quot;复读&quot;, priority=5, block=True)
+
+@echo_cmd.handle()
+async def _(args: Message = CommandArg()):
+    content = str(args).strip()
+    if not content:
+        await echo_cmd.finish(&quot;用法：复读 你想让机器人说的话&quot;)
+    await echo_cmd.finish(content[:300])
+</code></pre>
+    </section>
+    
+    <section class="file-card" id="file9">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/plugins/storage.py</div>
+          <div class="file-lang">PY · 18 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file9-code" >复制代码</button>
+      </div>
+      <pre><code id="file9-code">import os
+import sqlite3
+from pathlib import Path
+
+DB_PATH = Path(os.getenv(&quot;BOT_DB_PATH&quot;, &quot;data/bot.db&quot;))
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+def init_db():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute(&quot;&quot;&quot;
+            CREATE TABLE IF NOT EXISTS group_settings (
+                group_id TEXT PRIMARY KEY,
+                welcome_enabled INTEGER NOT NULL DEFAULT 1
+            )
+        &quot;&quot;&quot;)
+        conn.commit()
+
+init_db()
+</code></pre>
+    </section>
+    
+    <section class="file-card" id="file10">
+      <div class="file-head">
+        <div class="file-meta">
+          <div class="file-name">YeMuBaiLi-bot_2.1/plugins/welcome.py</div>
+          <div class="file-lang">PY · 8 行</div>
+        </div>
+        <button class="copy-btn" type="button" data-target="file10-code" >复制代码</button>
+      </div>
+      <pre><code id="file10-code">from nonebot import on_notice
+from nonebot.adapters.onebot.v11 import GroupIncreaseNoticeEvent
+
+welcome = on_notice(priority=10, block=False)
+
+@welcome.handle()
+async def _(event: GroupIncreaseNoticeEvent):
+    await welcome.finish(&quot;欢迎新成员加入本群！🎉\n发送「帮助」查看 YeMuBaiLi-bot 功能。&quot;)
+</code></pre>
+    </section>
+    
+<footer>由 YeMuBaiLi-bot_2.1.zip 转换生成。二进制文件不提供文本复制。</footer>
+</main>
+</div>
+</div>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const target = document.getElementById(btn.dataset.target);
+    const text = target.innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = '已复制 ✓';
+      setTimeout(() => btn.textContent = '复制代码', 1600);
+    } catch (e) {
+      const area = document.createElement('textarea');
+      area.value = text; document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      btn.textContent = ok ? '已复制 ✓' : '复制失败';
+      setTimeout(() => btn.textContent = '复制代码', 1600);
+    }
+  });
+});
+</script>
+</body>
+</html>
