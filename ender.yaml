@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: yemubaili-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ONEBOT_ACCESS_TOKEN
+        generateValue: true
