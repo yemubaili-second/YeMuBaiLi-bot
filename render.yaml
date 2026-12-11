@@ -3,6 +3,7 @@ services:
     name: yemubaili-bot
     runtime: python
     plan: free
+    rootDir: YeMuBaiLi-bot
     buildCommand: pip install -r requirements.txt
     startCommand: python main.py
     envVars:
